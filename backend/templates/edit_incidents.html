@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Incident | SecureGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Edit Incident</h1>
+
+    <form method="POST">
+        <label>Guard</label>
+        <select name="guard_id">
+            <option value="">Not assigned</option>
+            {% for guard in guards %}
+            <option value="{{ guard.guard_id }}"
+                {% if guard.guard_id == incident.guard_id %}selected{% endif %}>
+                {{ guard.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Site</label>
+        <select name="site_id">
+            <option value="">Not assigned</option>
+            {% for site in sites %}
+            <option value="{{ site.site_id }}"
+                {% if site.site_id == incident.site_id %}selected{% endif %}>
+                {{ site.site_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Incident Date</label>
+        <input type="date" name="incident_date"
+               value="{{ incident.incident_date }}" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="4" required>{{ incident.description }}</textarea>
+
+        <label>Severity</label>
+        <select name="severity" required>
+            {% for level in ['Low', 'Medium', 'High', 'Critical'] %}
+            <option value="{{ level }}"
+                {% if incident.severity == level %}selected{% endif %}>
+                {{ level }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Status</label>
+        <select name="status" required>
+            {% for status in ['Reported', 'Investigating', 'Resolved'] %}
+            <option value="{{ status }}"
+                {% if incident.status == status %}selected{% endif %}>
+                {{ status }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Save Changes</button>
+        <a href="{{ url_for('incidents') }}">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

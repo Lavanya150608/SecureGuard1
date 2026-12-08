@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports & Analytics | SecureGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Reports & Analytics</h1>
+    <p>Overview of Security Agency Operations</p>
+
+    <h2>Overall Statistics</h2>
+
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Total Count</th>
+        </tr>
+        <tr>
+            <td>Total Guards</td>
+            <td>{{ total_guards }}</td>
+        </tr>
+        <tr>
+            <td>Total Clients</td>
+            <td>{{ total_clients }}</td>
+        </tr>
+        <tr>
+            <td>Total Sites</td>
+            <td>{{ total_sites }}</td>
+        </tr>
+        <tr>
+            <td>Total Scheduled Shifts</td>
+            <td>{{ total_shifts }}</td>
+        </tr>
+        <tr>
+            <td>Total Attendance Records</td>
+            <td>{{ total_attendance }}</td>
+        </tr>
+        <tr>
+            <td>Total Incidents</td>
+            <td>{{ total_incidents }}</td>
+        </tr>
+    </table>
+
+    <h2>Incident Severity Report</h2>
+
+    <table>
+        <tr>
+            <th>Severity</th>
+            <th>Number of Incidents</th>
+        </tr>
+
+        {% for item in severity_data %}
+        <tr>
+            <td>{{ item.severity or 'Not specified' }}</td>
+            <td>{{ item.total }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="2">No incident data available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Management | SecureGuard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            margin: 0;
+            color: #17243b;
+        }
+        header {
+            background: #101f3d;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header a { color: white; text-decoration: none; }
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d5dce8;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #173b70;
+            color: white;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e9f0;
+            text-align: left;
+        }
+        th { background: #edf2f9; }
+        .delete { background: #c0392b; }
+        .edit { background: #2874a6; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>SecureGuard | Client Management</h2>
+    <a href="{{ url_for('dashboard') }}">← Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Add New Client</h2>
+
+        <form method="POST">
+            <label>Company Name</label>
+            <input type="text" name="company_name" required>
+
+            <label>Contact Person</label>
+            <input type="text" name="contact_person">
+
+            <label>Phone Number</label>
+            <input type="text" name="phone">
+
+            <label>Email Address</label>
+            <input type="email" name="email">
+
+            <label>Company Address</label>
+            <textarea name="address" rows="3"></textarea>
+
+            <button type="submit">Save Client Details</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Registered Clients</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Company</th>
+                <th>Contact Person</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Action</th>
+            </tr>
+
+            {% for client in clients %}
+            <tr>
+                <td>{{ client.client_id }}</td>
+                <td>{{ client.company_name }}</td>
+                <td>{{ client.contact_person }}</td>
+                <td>{{ client.phone }}</td>
+                <td>{{ client.email }}</td>
+                <td>{{ client.address }}</td>
+                <td>
+                    <a href="{{ url_for('edit_client', client_id=client.client_id) }}">
+    <button type="button" class="edit">Edit</button>
+</a>
+    <form action="{{ url_for('delete_client', client_id=client.client_id) }}"
+          method="POST"
+          onsubmit="return confirm('Are you sure you want to delete this client?')">
+        <button type="submit" class="delete">Delete</button>
+    </form>
+</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">No clients registered yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assigned Guards | SecureGuard</title>
+    <style>
+        body { margin: 0; background: #f2f5fa; font-family: Arial, sans-serif; }
+        header {
+            background: #102a43; color: white; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        header a { color: white; text-decoration: none; }
+        main { padding: 30px 5%; }
+        .panel {
+            background: white; padding: 25px; border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        }
+        h2 { color: #102a43; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 13px; text-align: left; border-bottom: 1px solid #e5eaf0; }
+        th { background: #eaf0f6; color: #102a43; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🛡 SecureGuard</h2>
+    <a href="{{ url_for('client_dashboard') }}">Back to Dashboard</a>
+</header>
+
+<main>
+    <section class="panel">
+        <h2>Guards Assigned to My Sites</h2>
+
+        <table>
+            <tr>
+                <th>Guard ID</th>
+                <th>Guard Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Assigned Site</th>
+            </tr>
+
+            {% for guard in guards %}
+            <tr>
+                <td>{{ guard.guard_id }}</td>
+                <td>{{ guard.name }}</td>
+                <td>{{ guard.phone }}</td>
+                <td>{{ guard.email }}</td>
+                <td>{{ guard.site_name }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No guards assigned to your sites.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+</main>
+
+</body>
+</html>

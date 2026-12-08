@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Incident | SecureGuard</title>
+    <style>
+        body { margin: 0; background: #f2f5fa; font-family: Arial, sans-serif; }
+        header {
+            background: #102a43; color: white; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        header a { color: white; text-decoration: none; }
+        main { padding: 30px 5%; }
+        .panel {
+            background: white; padding: 25px; border-radius: 12px;
+            margin-bottom: 25px; box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        }
+        h2 { color: #102a43; }
+        input, select, textarea {
+            width: 100%; padding: 12px; margin: 8px 0 15px;
+            border: 1px solid #ccd6e0; border-radius: 7px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 12px 22px; background: #12345a;
+            color: white; border: none; border-radius: 7px;
+            cursor: pointer;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 13px; text-align: left; border-bottom: 1px solid #e5eaf0; }
+        th { background: #eaf0f6; color: #102a43; }
+        .message { color: #1769aa; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🛡 SecureGuard</h2>
+    <a href="{{ url_for('guard_dashboard') }}">Back to Dashboard</a>
+</header>
+
+<main>
+    <section class="panel">
+        <h2>Report a New Incident</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Select Assigned Site</label>
+            <select name="site_id" required>
+                <option value="">Choose site</option>
+                {% for site in assigned_sites %}
+                    <option value="{{ site.site_id }}">{{ site.site_name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Incident Date</label>
+            <input type="date" name="incident_date" required>
+
+            <label>Description</label>
+            <textarea name="description" rows="4"
+                      placeholder="Describe the incident..." required></textarea>
+
+            <label>Severity</label>
+            <select name="severity" required>
+                <option value="">Select severity</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+            </select>
+
+            <button type="submit">Submit Incident Report</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>My Reported Incidents</h2>
+
+        <table>
+            <tr>
+                <th>Site</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Severity</th>
+                <th>Status</th>
+            </tr>
+
+            {% for record in records %}
+            <tr>
+                <td>{{ record.site_name }}</td>
+                <td>{{ record.incident_date }}</td>
+                <td>{{ record.description }}</td>
+                <td>{{ record.severity }}</td>
+                <td>{{ record.status }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No incidents reported yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+</main>
+
+</body>
+</html>

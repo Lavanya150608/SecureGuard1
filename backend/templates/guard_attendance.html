@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance | SecureGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { margin: 0; background: #f2f5fa; font-family: Arial, sans-serif; }
+        header {
+            background: #102a43; color: white; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        header a { color: white; text-decoration: none; }
+        main { padding: 30px 5%; }
+        .panel {
+            background: white; padding: 25px; border-radius: 12px;
+            margin-bottom: 25px; box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        }
+        h2 { color: #102a43; }
+        select, button {
+            padding: 12px; border-radius: 7px; margin: 8px 5px 8px 0;
+        }
+        select { border: 1px solid #ccd6e0; }
+        button {
+            border: none; background: #12345a; color: white;
+            cursor: pointer;
+        }
+        button:hover { background: #1c527f; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 13px; text-align: left; border-bottom: 1px solid #e5eaf0; }
+        th { background: #eaf0f6; color: #102a43; }
+        .message { color: #1769aa; margin: 12px 0; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🛡 SecureGuard</h2>
+    <a href="{{ url_for('guard_dashboard') }}">Back to Dashboard</a>
+</header>
+
+<main>
+    <section class="panel">
+        <h2>My Attendance</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Select Assigned Site:</label>
+
+            <select name="site_id" required>
+                <option value="">Choose site</option>
+                {% for site in assigned_sites %}
+                    <option value="{{ site.site_id }}">
+                        {{ site.site_name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" name="action" value="check_in">
+                Check In
+            </button>
+
+            <button type="submit" name="action" value="check_out">
+                Check Out
+            </button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>My Attendance History</h2>
+
+        <table>
+            <tr>
+                <th>Site</th>
+                <th>Date</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Status</th>
+            </tr>
+
+            {% for record in records %}
+            <tr>
+                <td>{{ record.site_name }}</td>
+                <td>{{ record.attendance_date }}</td>
+                <td>{{ record.check_in or '-' }}</td>
+                <td>{{ record.check_out or '-' }}</td>
+                <td>{{ record.status }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No attendance records found.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+</main>
+
+</body>
+</html>

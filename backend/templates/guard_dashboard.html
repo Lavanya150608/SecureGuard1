@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureGuard | Guard Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-layout guard-layout">
+
+<aside class="admin-sidebar">
+    <div class="sidebar-brand">
+        <span class="sidebar-logo">🛡️</span>
+        <div>
+            <h2>SecureGuard</h2>
+            <small>GUARD PORTAL</small>
+        </div>
+    </div>
+
+    <div class="sidebar-label">GUARD MENU</div>
+
+    <nav class="sidebar-nav">
+        <a href="{{ url_for('guard_dashboard') }}" class="active">
+            <span>▦</span> Dashboard
+        </a>
+        <a href="/guard/attendance">
+            <span>◷</span> My Attendance
+        </a>
+        <a href="/guard/shifts">
+            <span>▤</span> My Shifts
+        </a>
+        <a href="/guard/incidents">
+            <span>⚠</span> Report Incident
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="sidebar-user">
+            <div class="user-avatar">G</div>
+            <div>
+                <strong>{{ guard_name }}</strong>
+                <small>Security Guard</small>
+            </div>
+        </div>
+        <a href="{{ url_for('logout') }}" class="sidebar-logout">↪ Logout</a>
+    </div>
+</aside>
+
+<main class="admin-main">
+
+    <header class="admin-topbar">
+        <div>
+            <h3>Guard Portal</h3>
+            <p>Personal Duty Management</p>
+        </div>
+        <div class="admin-topbar-right">
+            <span class="online-dot"></span>
+            <span>Portal Active</span>
+        </div>
+    </header>
+
+    <section class="admin-content">
+
+        <div class="welcome-banner guard-banner">
+            <div>
+                <span class="banner-tag">SECUREGUARD • GUARD PORTAL</span>
+                <h1>Hello, {{ guard_name }}!</h1>
+                <p>Stay alert, stay responsible. Manage your daily security duties here.</p>
+            </div>
+            <div class="banner-shield">👮</div>
+        </div>
+
+        <div class="section-title">
+            <div>
+                <h2>Your Duty Centre</h2>
+                <p>Quick access to your daily activities</p>
+            </div>
+        </div>
+
+        <section class="operations-grid guard-operations">
+
+            <a href="/guard/attendance" class="operation-card">
+                <div class="operation-icon">🕒</div>
+                <h3>My Attendance</h3>
+                <p>Record your check-in and check-out and view attendance history.</p>
+                <span>Manage Attendance →</span>
+            </a>
+
+            <a href="/guard/shifts" class="operation-card">
+                <div class="operation-icon">📋</div>
+                <h3>My Shifts</h3>
+                <p>Check your assigned duty schedules and site information.</p>
+                <span>View My Shifts →</span>
+            </a>
+
+            <a href="/guard/incidents" class="operation-card">
+                <div class="operation-icon">🚨</div>
+                <h3>Report Incident</h3>
+                <p>Submit a report about any security incident at your assigned site.</p>
+                <span>Report Incident →</span>
+            </a>
+
+        </section>
+
+        <div class="guard-note">
+            <span>🛡️</span>
+            <div>
+                <strong>Your Responsibility Matters</strong>
+                <p>Maintain accurate attendance records and promptly report security incidents.</p>
+            </div>
+        </div>
+
+        <footer class="admin-footer">
+            © 2026 SecureGuard | Guard Portal
+        </footer>
+
+    </section>
+</main>
+
+</body>
+</html>

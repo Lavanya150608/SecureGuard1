@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Site | SecureGuard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            margin: 0;
+            color: #17243b;
+        }
+        header {
+            background: #101f3d;
+            color: white;
+            padding: 20px 40px;
+        }
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        label {
+            display: block;
+            margin: 15px 0 6px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d5dce8;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 22px;
+            padding: 12px 22px;
+            background: #173b70;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        a { color: #173b70; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>SecureGuard | Edit Security Site</h2>
+</header>
+
+<div class="container">
+    <h2>Update Site Details</h2>
+
+    <form method="POST">
+        <label>Site Name</label>
+        <input type="text" name="site_name"
+               value="{{ site.site_name }}" required>
+
+        <label>Site Location</label>
+        <textarea name="location" rows="3">{{ site.location or '' }}</textarea>
+
+        <label>Client Company</label>
+        <select name="client_id" required>
+            {% for client in clients %}
+            <option value="{{ client.client_id }}"
+                {% if client.client_id == site.client_id %}selected{% endif %}>
+                {{ client.company_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Update Site</button>
+    </form>
+
+    <p><a href="{{ url_for('sites') }}">← Back to Site Management</a></p>
+</div>
+
+</body>
+</html>

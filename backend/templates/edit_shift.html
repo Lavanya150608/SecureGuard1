@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Shift | SecureGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Shift</h1>
+        <form method="POST">
+            <label>Guard</label>
+            <select name="guard_id" required>
+                {% for guard in guards %}
+                <option value="{{ guard.guard_id }}"
+                    {% if guard.guard_id == shift.guard_id %}selected{% endif %}>
+                    {{ guard.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Site</label>
+            <select name="site_id" required>
+                {% for site in sites %}
+                <option value="{{ site.site_id }}"
+                    {% if site.site_id == shift.site_id %}selected{% endif %}>
+                    {{ site.site_name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Shift Date</label>
+            <input type="date" name="shift_date"
+                   value="{{ shift.shift_date }}" required>
+
+            <label>Start Time</label>
+            <input type="time" name="start_time"
+                   value="{{ shift.start_time }}" required>
+
+            <label>End Time</label>
+            <input type="time" name="end_time"
+                   value="{{ shift.end_time }}" required>
+
+            <button type="submit">Save Changes</button>
+            <a href="{{ url_for('shifts') }}">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

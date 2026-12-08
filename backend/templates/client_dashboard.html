@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureGuard | Client Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .client-banner {
+            background: linear-gradient(115deg, #123c50, #176b83, #269bb0);
+        }
+
+        .client-banner .banner-tag {
+            color: #c9f2f5;
+        }
+
+        .client-operations .operation-icon {
+            background: #e5f5f7;
+        }
+
+        .client-operations .operation-card:hover {
+            border-color: #9bd9df;
+            box-shadow: 0 12px 25px rgba(23,107,131,.12);
+        }
+
+        .client-operations .operation-card > span {
+            color: #16869b;
+        }
+
+        .client-note {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #e8f5f7;
+            border: 1px solid #cce9ed;
+            border-radius: 12px;
+            padding: 22px 25px;
+            margin-top: 30px;
+        }
+
+        .client-note > span {
+            font-size: 30px;
+        }
+
+        .client-note strong {
+            color: #14596b;
+            font-size: 14px;
+        }
+
+        .client-note p {
+            color: #557d87;
+            font-size: 12px;
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 700px) {
+            .client-note {
+                align-items: flex-start;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-layout">
+
+<aside class="admin-sidebar">
+
+    <div class="sidebar-brand">
+        <span class="sidebar-logo">🛡️</span>
+        <div>
+            <h2>SecureGuard</h2>
+            <small>CLIENT PORTAL</small>
+        </div>
+    </div>
+
+    <div class="sidebar-label">CLIENT MENU</div>
+
+    <nav class="sidebar-nav">
+        <a href="{{ url_for('client_dashboard') }}" class="active">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a href="/client/sites">
+            <span>⌖</span> My Sites
+        </a>
+
+        <a href="/client/guards">
+            <span>♙</span> Assigned Guards
+        </a>
+
+        <a href="/client/attendance">
+            <span>▤</span> Attendance
+        </a>
+
+        <a href="/client/incidents">
+            <span>⚠</span> Incident Reports
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="sidebar-user">
+            <div class="user-avatar">C</div>
+            <div>
+                <strong>{{ client_name }}</strong>
+                <small>Client Account</small>
+            </div>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="sidebar-logout">
+            ↪ Logout
+        </a>
+
+    </div>
+
+</aside>
+
+<main class="admin-main">
+
+    <header class="admin-topbar">
+        <div>
+            <h3>Client Dashboard</h3>
+            <p>Security Service Monitoring</p>
+        </div>
+
+        <div class="admin-topbar-right">
+            <span class="online-dot"></span>
+            <span>System Online</span>
+        </div>
+    </header>
+
+    <section class="admin-content">
+
+        <div class="welcome-banner client-banner">
+
+            <div>
+                <span class="banner-tag">CLIENT PORTAL</span>
+
+                <h1>Welcome, {{ client_name }}!</h1>
+
+                <p>
+                    Monitor your security services and stay updated
+                    on your security operations.
+                </p>
+            </div>
+
+            <div class="banner-shield">🏢</div>
+
+        </div>
+
+        <div class="section-title">
+            <div>
+                <h2>Your Security Services</h2>
+                <p>View and monitor your security information</p>
+            </div>
+        </div>
+
+        <section class="operations-grid client-operations">
+
+            <a href="/client/sites" class="operation-card">
+                <div class="operation-icon">🏢</div>
+                <h3>My Sites</h3>
+                <p>View your registered security sites and locations.</p>
+                <span>View Sites →</span>
+            </a>
+
+            <a href="/client/guards" class="operation-card">
+                <div class="operation-icon">👮</div>
+                <h3>Assigned Guards</h3>
+                <p>View security guards assigned to your sites.</p>
+                <span>View Guards →</span>
+            </a>
+
+            <a href="/client/attendance" class="operation-card">
+                <div class="operation-icon">🕒</div>
+                <h3>Attendance Monitoring</h3>
+                <p>Monitor attendance records at your sites.</p>
+                <span>View Attendance →</span>
+            </a>
+
+            <a href="/client/incidents" class="operation-card">
+                <div class="operation-icon">🚨</div>
+                <h3>Incident Reports</h3>
+                <p>View reported security incidents at your sites.</p>
+                <span>View Incidents →</span>
+            </a>
+
+        </section>
+
+        <div class="client-note">
+            <span>🔒</span>
+            <div>
+                <strong>Client Access Information</strong>
+                <p>
+                    You can monitor your sites, assigned guards,
+                    attendance and incident reports.
+                </p>
+            </div>
+        </div>
+
+        <footer class="admin-footer">
+            © 2026 SecureGuard | Security Agency Management System
+        </footer>
+
+    </section>
+
+</main>
+
+</body>
+</html>

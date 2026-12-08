@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureGuard | Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-layout">
+
+<aside class="admin-sidebar">
+    <div class="sidebar-brand">
+        <span class="sidebar-logo">🛡️</span>
+        <div>
+            <h2>SecureGuard</h2>
+            <small>MANAGEMENT SYSTEM</small>
+        </div>
+    </div>
+
+    <div class="sidebar-label">MAIN MENU</div>
+
+    <nav class="sidebar-nav">
+        <a href="/dashboard" class="active"><span>▦</span> Dashboard</a>
+        <a href="/guards"><span>♙</span> Guards</a>
+        <a href="/clients"><span>♧</span> Clients</a>
+        <a href="/sites"><span>⌖</span> Sites</a>
+        <a href="/shifts"><span>◷</span> Shift Scheduling</a>
+        <a href="/attendance"><span>▤</span> Attendance</a>
+        <a href="/incidents"><span>⚠</span> Incidents</a>
+        <a href="/reports"><span>▥</span> Reports & Analytics</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="sidebar-user">
+            <div class="user-avatar">A</div>
+            <div>
+                <strong>{{ session['admin'] }}</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+        <a href="{{ url_for('logout') }}" class="sidebar-logout">↪ Logout</a>
+    </div>
+</aside>
+
+<main class="admin-main">
+
+    <header class="admin-topbar">
+        <div>
+            <h3>Dashboard Overview</h3>
+            <p>Security Agency Management</p>
+        </div>
+        <div class="admin-topbar-right">
+            <span class="online-dot"></span>
+            <span>System Online</span>
+        </div>
+    </header>
+
+    <section class="admin-content">
+
+        <div class="welcome-banner">
+            <div>
+                <span class="banner-tag">ADMINISTRATOR PANEL</span>
+                <h1>Welcome back, {{ session['admin'] }}!</h1>
+                <p>Here's what's happening across your security agency today.</p>
+            </div>
+            <div class="banner-shield">🛡️</div>
+        </div>
+
+        <div class="section-title">
+            <div>
+                <h2>Agency Overview</h2>
+                <p>A quick summary of your operations</p>
+            </div>
+        </div>
+
+        <section class="admin-stats">
+
+            <div class="overview-card">
+                <div class="overview-top">
+                    <span>Total Guards</span>
+                    <div class="overview-icon icon-blue">♙</div>
+                </div>
+                <h2>{{ total_guards }}</h2>
+                <p>Registered security personnel</p>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-top">
+                    <span>Total Clients</span>
+                    <div class="overview-icon icon-purple">♧</div>
+                </div>
+                <h2>{{ total_clients }}</h2>
+                <p>Registered agency clients</p>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-top">
+                    <span>Security Sites</span>
+                    <div class="overview-icon icon-green">⌖</div>
+                </div>
+                <h2>{{ total_sites }}</h2>
+                <p>Managed locations</p>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-top">
+                    <span>Total Shifts</span>
+                    <div class="overview-icon icon-orange">◷</div>
+                </div>
+                <h2>{{ total_shifts }}</h2>
+                <p>Scheduled guard shifts</p>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-top">
+                    <span>Attendance</span>
+                    <div class="overview-icon icon-teal">▤</div>
+                </div>
+                <h2>{{ total_attendance }}</h2>
+                <p>Attendance records</p>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-top">
+                    <span>Incidents</span>
+                    <div class="overview-icon icon-red">⚠</div>
+                </div>
+                <h2>{{ total_incidents }}</h2>
+                <p>Recorded incident reports</p>
+            </div>
+
+        </section>
+
+        <div class="section-title operations-title">
+            <div>
+                <h2>Manage Operations</h2>
+                <p>Access and manage all agency modules</p>
+            </div>
+        </div>
+
+        <section class="operations-grid">
+
+            <a href="/guards" class="operation-card">
+                <div class="operation-icon">👮</div>
+                <h3>Guard Management</h3>
+                <p>Add, update and manage security personnel.</p>
+                <span>Open Module →</span>
+            </a>
+
+            <a href="/clients" class="operation-card">
+                <div class="operation-icon">🏢</div>
+                <h3>Client Management</h3>
+                <p>Manage client details and accounts.</p>
+                <span>Open Module →</span>
+            </a>
+
+            <a href="/sites" class="operation-card">
+                <div class="operation-icon">📍</div>
+                <h3>Site Management</h3>
+                <p>Manage client sites and locations.</p>
+                <span>Open Module →</span>
+            </a>
+
+            <a href="/shifts" class="operation-card">
+                <div class="operation-icon">🕒</div>
+                <h3>Shift Scheduling</h3>
+                <p>Schedule shifts and assign guards.</p>
+                <span>Open Module →</span>
+            </a>
+
+            <a href="/attendance" class="operation-card">
+                <div class="operation-icon">📋</div>
+                <h3>Attendance Monitoring</h3>
+                <p>Monitor guard attendance records.</p>
+                <span>Open Module →</span>
+            </a>
+
+            <a href="/incidents" class="operation-card">
+                <div class="operation-icon">🚨</div>
+                <h3>Incident Management</h3>
+                <p>Review and manage security incidents.</p>
+                <span>Open Module →</span>
+            </a>
+
+            <a href="/reports" class="operation-card">
+                <div class="operation-icon">📊</div>
+                <h3>Reports & Analytics</h3>
+                <p>Review agency reports and statistics.</p>
+                <span>Open Module →</span>
+            </a>
+
+        </section>
+
+        <footer class="admin-footer">
+            © 2026 SecureGuard | Security Agency Management System
+        </footer>
+
+    </section>
+</main>
+
+</body>
+</html>
