@@ -6,82 +6,90 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Attendance | SecureGuard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <style>
-        body { margin: 0; background: #f2f5fa; font-family: Arial, sans-serif; }
-        header {
-            background: #102a43; color: white; padding: 20px 5%;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        header a { color: white; text-decoration: none; }
-        main { padding: 30px 5%; }
-        .panel {
-            background: white; padding: 25px; border-radius: 12px;
-            margin-bottom: 25px; box-shadow: 0 3px 12px rgba(0,0,0,.06);
-        }
-        h2 { color: #102a43; }
-        select, button {
-            padding: 12px; border-radius: 7px; margin: 8px 5px 8px 0;
-        }
-        select { border: 1px solid #ccd6e0; }
-        button {
-            border: none; background: #12345a; color: white;
-            cursor: pointer;
-        }
-        button:hover { background: #1c527f; }
-        table { width: 100%; border-collapse: collapse; background: white; }
-        th, td { padding: 13px; text-align: left; border-bottom: 1px solid #e5eaf0; }
-        th { background: #eaf0f6; color: #102a43; }
-        .message { color: #1769aa; margin: 12px 0; }
-    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
 
-<header>
-    <h2>🛡 SecureGuard</h2>
+<header class="page-header">
+    <a class="page-brand" href="{{ url_for('guard_dashboard') }}">SecureGuard <span>GUARD PORTAL</span></a>
     <a href="{{ url_for('guard_dashboard') }}">Back to Dashboard</a>
 </header>
 
-<main>
+<main class="page-container">
     <section class="panel">
-        <h2>My Attendance</h2>
+        <div class="page-heading">
+            <p class="eyebrow">DUTY RECORD</p>
+            <h1>My Attendance</h1>
+            <p>Select the location to record for each attendance action.</p>
+        </div>
 
         {% with messages = get_flashed_messages() %}
+            {% if messages %}<div class="flash-list" role="status" aria-live="polite">{% endif %}
             {% for message in messages %}
-                <p class="message">{{ message }}</p>
+                <p class="flash-message">{{ message }}</p>
             {% endfor %}
+            {% if messages %}</div>{% endif %}
         {% endwith %}
 
-        <form method="POST">
-            <label>Select Assigned Site:</label>
+        <form method="POST" id="attendance-location-form" class="attendance-form">
+            <div class="attendance-site-control">
+                <label for="attendance-site">Assigned site</label>
+                <select id="attendance-site" name="site_id" required>
+                    <option value="">Choose site</option>
+                    {% for site in assigned_sites %}
+                        <option value="{{ site.site_id }}">{{ site.site_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
 
-            <select name="site_id" required>
-                <option value="">Choose site</option>
-                {% for site in assigned_sites %}
-                    <option value="{{ site.site_id }}">
-                        {{ site.site_name }}
-                    </option>
-                {% endfor %}
-            </select>
+            <div class="location-actions">
+                <button type="button" class="button button-secondary" id="detect-location">
+                    <span aria-hidden="true">⌖</span> Use My Current Location
+                </button>
+                <button type="button" class="button button-outline" id="confirm-location" disabled>Confirm Location</button>
+            </div>
+            <p class="location-consent">Your browser will ask permission only after you select Use My Current Location. Location access requires HTTPS or localhost.</p>
+            <p id="location-status" class="location-status" role="status" aria-live="polite">Click the map or drag the marker to select a location.</p>
 
-            <button type="submit" name="action" value="check_in">
-                Check In
-            </button>
+            <div class="coordinate-grid">
+                <div class="field-group">
+                    <label for="latitude">Latitude</label>
+                    <input id="latitude" name="latitude" type="number" step="any" min="-90" max="90" required inputmode="decimal" placeholder="Select on map or enter latitude">
+                </div>
+                <div class="field-group">
+                    <label for="longitude">Longitude</label>
+                    <input id="longitude" name="longitude" type="number" step="any" min="-180" max="180" required inputmode="decimal" placeholder="Select on map or enter longitude">
+                </div>
+            </div>
+            <input id="location-method" name="location_method" type="hidden" value="">
+            <input id="location-confirmed" name="location_confirmed" type="hidden" value="0">
 
-            <button type="submit" name="action" value="check_out">
-                Check Out
-            </button>
+            <div class="map-frame">
+                <div id="location-map" role="application" aria-label="Interactive attendance location map"></div>
+                <div id="map-placeholder" class="map-placeholder">Loading interactive map…</div>
+            </div>
+
+            <div class="attendance-actions">
+                <button type="submit" name="action" value="check_in" class="button button-primary" disabled>Check In</button>
+                <button type="submit" name="action" value="check_out" class="button button-outline" disabled>Check Out</button>
+            </div>
         </form>
     </section>
 
     <section class="panel">
-        <h2>My Attendance History</h2>
+        <div class="page-heading compact-heading">
+            <h2>My Attendance History</h2>
+        </div>
 
-        <table>
+        <div class="table-wrap"><table>
             <tr>
                 <th>Site</th>
                 <th>Date</th>
                 <th>Check In</th>
+                <th>Check In Location</th>
                 <th>Check Out</th>
+                <th>Check Out Location</th>
                 <th>Status</th>
             </tr>
 
@@ -90,17 +98,22 @@
                 <td>{{ record.site_name }}</td>
                 <td>{{ record.attendance_date }}</td>
                 <td>{{ record.check_in or '-' }}</td>
+                <td>{% if record.check_in_latitude is not none and record.check_in_longitude is not none %}<a class="map-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat={{ record.check_in_latitude }}&mlon={{ record.check_in_longitude }}#map=16/{{ record.check_in_latitude }}/{{ record.check_in_longitude }}">{{ record.check_in_latitude }}, {{ record.check_in_longitude }}</a><small class="location-method">{{ 'GPS (browser-reported)' if record.check_in_location_method == 'gps' else 'Manually selected' if record.check_in_location_method == 'manual' else 'Source not recorded' }}</small>{% else %}-{% endif %}</td>
                 <td>{{ record.check_out or '-' }}</td>
+                <td>{% if record.check_out_latitude is not none and record.check_out_longitude is not none %}<a class="map-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat={{ record.check_out_latitude }}&mlon={{ record.check_out_longitude }}#map=16/{{ record.check_out_latitude }}/{{ record.check_out_longitude }}">{{ record.check_out_latitude }}, {{ record.check_out_longitude }}</a><small class="location-method">{{ 'GPS (browser-reported)' if record.check_out_location_method == 'gps' else 'Manually selected' if record.check_out_location_method == 'manual' else 'Source not recorded' }}</small>{% else %}-{% endif %}</td>
                 <td>{{ record.status }}</td>
             </tr>
             {% else %}
             <tr>
-                <td colspan="5">No attendance records found.</td>
+                <td colspan="7">No attendance records found.</td>
             </tr>
             {% endfor %}
-        </table>
+        </table></div>
     </section>
 </main>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </body>
 </html>

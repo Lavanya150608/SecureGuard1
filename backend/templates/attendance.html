@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Attendance Management | SecureGuard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         body { margin: 0; background: #f2f5fa; font-family: Arial, sans-serif; }
         header {
@@ -40,7 +42,9 @@
                 <th>Site</th>
                 <th>Date</th>
                 <th>Check In</th>
+                <th>Check In Location</th>
                 <th>Check Out</th>
+                <th>Check Out Location</th>
                 <th>Status</th>
             </tr>
 
@@ -50,12 +54,14 @@
                 <td>{{ record.site_name }}</td>
                 <td>{{ record.attendance_date }}</td>
                 <td>{{ record.check_in or '-' }}</td>
+                <td>{% if record.check_in_latitude is not none and record.check_in_longitude is not none %}<a class="map-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat={{ record.check_in_latitude }}&mlon={{ record.check_in_longitude }}#map=16/{{ record.check_in_latitude }}/{{ record.check_in_longitude }}">{{ record.check_in_latitude }}, {{ record.check_in_longitude }}</a><small class="location-method">{{ 'GPS (browser-reported)' if record.check_in_location_method == 'gps' else 'Manually selected' if record.check_in_location_method == 'manual' else 'Source not recorded' }}</small>{% else %}-{% endif %}</td>
                 <td>{{ record.check_out or '-' }}</td>
+                <td>{% if record.check_out_latitude is not none and record.check_out_longitude is not none %}<a class="map-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat={{ record.check_out_latitude }}&mlon={{ record.check_out_longitude }}#map=16/{{ record.check_out_latitude }}/{{ record.check_out_longitude }}">{{ record.check_out_latitude }}, {{ record.check_out_longitude }}</a><small class="location-method">{{ 'GPS (browser-reported)' if record.check_out_location_method == 'gps' else 'Manually selected' if record.check_out_location_method == 'manual' else 'Source not recorded' }}</small>{% else %}-{% endif %}</td>
                 <td>{{ record.status }}</td>
             </tr>
             {% else %}
             <tr>
-                <td colspan="6">No attendance records found.</td>
+                <td colspan="8">No attendance records found.</td>
             </tr>
             {% endfor %}
         </table>

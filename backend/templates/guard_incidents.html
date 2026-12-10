@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Report Incident | SecureGuard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         body { margin: 0; background: #f2f5fa; font-family: Arial, sans-serif; }
         header {
@@ -46,7 +48,7 @@
 
         {% with messages = get_flashed_messages() %}
             {% for message in messages %}
-                <p class="message">{{ message }}</p>
+                <p class="flash-message">{{ message }}</p>
             {% endfor %}
         {% endwith %}
 

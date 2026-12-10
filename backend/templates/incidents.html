@@ -13,6 +13,12 @@
 
     <h2>Report New Incident</h2>
 
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}<div class="flash-list" role="status" aria-live="polite">{% endif %}
+        {% for message in messages %}<p class="flash-message">{{ message }}</p>{% endfor %}
+        {% if messages %}</div>{% endif %}
+    {% endwith %}
+
     <form method="POST">
         <label>Select Guard</label>
         <select name="guard_id" required>

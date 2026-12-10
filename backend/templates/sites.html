@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Site Management | SecureGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -81,12 +82,18 @@
     <div class="card">
         <h2>Add New Security Site</h2>
 
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}<div class="flash-list" role="status" aria-live="polite">{% endif %}
+            {% for message in messages %}<p class="flash-message">{{ message }}</p>{% endfor %}
+            {% if messages %}</div>{% endif %}
+        {% endwith %}
+
         <form method="POST">
             <label>Site Name</label>
             <input type="text" name="site_name" placeholder="Enter site name" required>
 
             <label>Site Location</label>
-            <textarea name="location" rows="3" placeholder="Enter complete address"></textarea>
+            <textarea name="location" rows="3" placeholder="Enter complete address" required></textarea>
 
             <label>Client Company</label>
             <select name="client_id" required>

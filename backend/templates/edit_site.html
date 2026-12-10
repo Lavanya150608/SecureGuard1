@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Site | SecureGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -58,13 +59,19 @@
 <div class="container">
     <h2>Update Site Details</h2>
 
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}<div class="flash-list" role="status" aria-live="polite">{% endif %}
+        {% for message in messages %}<p class="flash-message">{{ message }}</p>{% endfor %}
+        {% if messages %}</div>{% endif %}
+    {% endwith %}
+
     <form method="POST">
         <label>Site Name</label>
         <input type="text" name="site_name"
                value="{{ site.site_name }}" required>
 
         <label>Site Location</label>
-        <textarea name="location" rows="3">{{ site.location or '' }}</textarea>
+        <textarea name="location" rows="3" required>{{ site.location or '' }}</textarea>
 
         <label>Client Company</label>
         <select name="client_id" required>

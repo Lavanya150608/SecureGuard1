@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Client Management | SecureGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -81,6 +82,12 @@
     <div class="card">
         <h2>Add New Client</h2>
 
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}<div class="flash-list" role="status" aria-live="polite">{% endif %}
+            {% for message in messages %}<p class="flash-message">{{ message }}</p>{% endfor %}
+            {% if messages %}</div>{% endif %}
+        {% endwith %}
+
         <form method="POST">
             <label>Company Name</label>
             <input type="text" name="company_name" required>
@@ -89,10 +96,12 @@
             <input type="text" name="contact_person">
 
             <label>Phone Number</label>
-            <input type="text" name="phone">
+            <div class="phone-input"><span aria-hidden="true">+91</span>
+                <input type="tel" name="phone" required maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" data-phone-input title="Enter exactly 10 digits after +91" placeholder="9876543210">
+            </div>
 
             <label>Email Address</label>
-            <input type="email" name="email">
+            <input type="email" name="email" pattern="[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\.com" data-gmail-input title="Use an email address ending in @gmail.com" autocomplete="email" placeholder="name@gmail.com">
 
             <label>Company Address</label>
             <textarea name="address" rows="3"></textarea>
@@ -144,5 +153,6 @@
 
 </div>
 
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </body>
 </html>

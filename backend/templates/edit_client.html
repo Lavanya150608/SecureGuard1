@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Client | SecureGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -58,6 +59,12 @@
 <div class="container">
     <h2>Update Client Details</h2>
 
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}<div class="flash-list" role="status" aria-live="polite">{% endif %}
+        {% for message in messages %}<p class="flash-message">{{ message }}</p>{% endfor %}
+        {% if messages %}</div>{% endif %}
+    {% endwith %}
+
     <form method="POST">
         <label>Company Name</label>
         <input type="text" name="company_name"
@@ -68,12 +75,12 @@
                value="{{ client.contact_person or '' }}">
 
         <label>Phone Number</label>
-        <input type="text" name="phone"
-               value="{{ client.phone or '' }}">
+         <div class="phone-input"><span aria-hidden="true">+91</span>
+             <input type="tel" name="phone" value="{{ client.phone[3:] if client.phone and client.phone.startswith('+91') else client.phone or '' }}" required maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" data-phone-input title="Enter exactly 10 digits after +91">
+         </div>
 
         <label>Email Address</label>
-        <input type="email" name="email"
-               value="{{ client.email or '' }}">
+         <input type="email" name="email" value="{{ client.email or '' }}" pattern="[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\.com" data-gmail-input title="Use an email address ending in @gmail.com" autocomplete="email">
 
         <label>Company Address</label>
         <textarea name="address" rows="3">{{ client.address or '' }}</textarea>
@@ -84,5 +91,6 @@
     <p><a href="{{ url_for('clients') }}">← Back to Client Management</a></p>
 </div>
 
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </body>
 </html>

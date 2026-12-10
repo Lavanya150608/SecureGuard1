@@ -3,12 +3,18 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Shift | SecureGuard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <div class="container">
         <h1>Edit Shift</h1>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}<div class="flash-list" role="status" aria-live="polite">{% endif %}
+            {% for message in messages %}<p class="flash-message">{{ message }}</p>{% endfor %}
+            {% if messages %}</div>{% endif %}
+        {% endwith %}
         <form method="POST">
             <label>Guard</label>
             <select name="guard_id" required>

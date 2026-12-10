@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guard Management | SecureGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
     <style>
         body {
@@ -138,6 +139,12 @@
     <div class="form-card">
         <h2>➕ Add New Guard</h2>
 
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}<div class="flash-list" role="status" aria-live="polite">{% endif %}
+            {% for message in messages %}<p class="flash-message">{{ message }}</p>{% endfor %}
+            {% if messages %}</div>{% endif %}
+        {% endwith %}
+
         <form method="POST" action="/guards">
 
             <div class="form-grid">
@@ -150,14 +157,19 @@
 
                 <div>
                     <label>Phone Number *</label>
-                    <input type="tel" name="phone" required
-                           placeholder="Enter phone number">
+                      <div class="phone-input"><span aria-hidden="true">+91</span>
+                       <input type="tel" name="phone" required maxlength="10" minlength="10"
+                           pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national"
+                           data-phone-input title="Enter exactly 10 digits after +91"
+                           placeholder="9876543210">
+                      </div>
                 </div>
 
                 <div>
                     <label>Email</label>
-                    <input type="email" name="email"
-                           placeholder="Enter email address">
+                      <input type="email" name="email" pattern="[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\.com"
+                          data-gmail-input title="Use an email address ending in @gmail.com"
+                          autocomplete="email" placeholder="name@gmail.com">
                 </div>
 
                 <div>
@@ -250,5 +262,6 @@
 
 </div>
 
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </body>
 </html>

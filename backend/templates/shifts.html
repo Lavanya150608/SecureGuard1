@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shift Scheduling | SecureGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -77,6 +78,12 @@
 
     <div class="card">
         <h2>Schedule New Shift</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}<div class="flash-list" role="status" aria-live="polite">{% endif %}
+            {% for message in messages %}<p class="flash-message">{{ message }}</p>{% endfor %}
+            {% if messages %}</div>{% endif %}
+        {% endwith %}
 
         <form method="POST">
 
